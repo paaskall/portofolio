@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Section 00: Editorial Hero (#top)
+   Asymmetric 12-column Swiss composition: typographic focus + portrait plate
+   ========================================================================== */
+
+.hero {
+  padding-block: clamp(3rem, 6vw, 5.25rem) clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: stretch;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-meta-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-meta);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.hero-meta-line::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.hero-title {
+  font-family: var(--font-sans);
+  font-size: clamp(2.6rem, 6.2vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--ink-primary);
+  margin-bottom: 1.5rem;
+}
+
+.hero-title-emphasis {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.hero-summary {
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  max-width: 52ch;
+  margin-bottom: 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2.75rem;
+}
+
+/* Verifiable Education Strip (C-5 / R-17) */
+.hero-facts {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule-subtle);
+}
+
+.fact-label {
+  font-family: var(--font-meta);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.fact-value {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  line-height: 1.5;
+}
+
+/* Editorial Portrait Plate (Full uncropped portrait ratio) */
+.hero-figure {
+  background: var(--bg-elevated);
+  border: 1px solid var(--rule-subtle);
+  padding: 0.75rem;
+  border-radius: var(--radius-xs);
+  align-self: start;
+}
+
+.hero-portrait {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--bg-surface);
+}
+
+.hero-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  font-family: var(--font-meta);
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-figure {
+    max-width: 400px;
+  }
+}

@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Section 02: Background & Track Record (#rekam-jejak)
+   Sticky editorial bio column paired with chronological ledger
+   ========================================================================== */
+
+.history-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.history-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.history-photo-wrap {
+  background: var(--bg-elevated);
+  border: 1px solid var(--rule-subtle);
+  padding: 0.65rem;
+  border-radius: var(--radius-xs);
+  max-width: 360px;
+}
+
+.history-photo {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: grayscale(18%);
+  transition: filter 0.2s ease;
+}
+
+.history-photo-wrap:hover .history-photo {
+  filter: grayscale(0%);
+}
+
+.history-bio {
+  color: var(--ink-secondary);
+  font-size: 0.9625rem;
+  line-height: 1.75;
+}
+
+.history-bio strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+/* Chronological Ledger */
+.ledger-list {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.ledger-item {
+  display: grid;
+  grid-template-columns: 155px minmax(0, 1fr);
+  gap: 0.75rem 1.75rem;
+  padding-block: 1.6rem;
+  border-bottom: 1px solid var(--rule-subtle);
+}
+
+.ledger-period {
+  font-family: var(--font-meta);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  font-weight: 600;
+  padding-top: 0.2rem;
+}
+
+.ledger-role {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 0.25rem;
+}
+
+.ledger-org {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  margin-bottom: 0.6rem;
+}
+
+.ledger-desc {
+  font-size: 0.9375rem;
+  color: var(--ink-secondary);
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .history-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .ledger-item {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <style>
+    .bg { fill: #141413; }
+    .letter { fill: #f4f2ec; }
+    .mark { fill: #d94b2b; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #f4f2ec; }
+      .letter { fill: #141413; }
+      .mark { fill: #a82d15; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="10"/>
+  <path class="letter" d="M20 48V16h14.5c7.4 0 12.1 4.1 12.1 10.7 0 6.7-4.7 10.9-12.1 10.9h-7.2V48H20zm7.3-16.5h6.7c3.3 0 5.3-1.7 5.3-4.8s-2-4.7-5.3-4.7h-6.7v9.5z"/>
+  <rect class="mark" x="42" y="40" width="8" height="8" rx="1"/>
+</svg>
