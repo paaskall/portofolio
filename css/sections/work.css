@@ -318,6 +318,30 @@
 }
 
 @media (max-width: 520px) {
+  .work-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .work-search-wrap {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .project-row-head {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 0.55rem 0.75rem;
+  }
+
+  .project-row-actions {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .row-btn {
+    flex: 1 1 auto;
+  }
+
   .spec-row {
     grid-template-columns: 1fr;
     gap: 0.2rem;

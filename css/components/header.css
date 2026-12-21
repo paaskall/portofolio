@@ -151,6 +151,22 @@
 }
 
 @media (max-width: 520px) {
+  .header-inner {
+    gap: 0.65rem;
+  }
+
+  .brand-link {
+    font-size: 0.875rem;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .brand-link span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .theme-opt-text {
     display: none;
   }

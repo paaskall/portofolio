@@ -41,15 +41,19 @@
     </div>
   </div>
 
+  <div id="jtDrawerBackdrop" class="demo-drawer-backdrop"></div>
   <div class="jt-shell">
     <aside id="jtSidebar" class="jt-sidebar" aria-label="Navigasi JagoanTerbang">
       <div>
-        <div class="jt-side-brand">
-          <img src="../assets/logo-jagoanterbang.png" alt="Logo JagoanTerbang" width="512" height="512" class="jt-logo">
-          <div>
-            <span class="jt-brand-name">JagoanTerbang</span>
-            <span class="jt-brand-sub">Flight RESTful API</span>
+        <div class="jt-side-brand" style="justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:0.75rem;min-width:0">
+            <img src="../assets/logo-jagoanterbang.png" alt="Logo JagoanTerbang" width="512" height="512" class="jt-logo">
+            <div>
+              <span class="jt-brand-name">JagoanTerbang</span>
+              <span class="jt-brand-sub">Flight RESTful API</span>
+            </div>
           </div>
+          <button type="button" id="jtCloseSidebarBtn" class="demo-drawer-close" aria-label="Tutup menu samping">×</button>
         </div>
 
         <nav id="jtNav" class="jt-nav" aria-label="Menu utama JagoanTerbang">

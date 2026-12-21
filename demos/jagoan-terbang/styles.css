@@ -137,7 +137,7 @@ body {
 
 .jt-header {
   position: sticky;
-  top: 48px;
+  top: var(--demo-bar-h, 48px);
   z-index: 400;
   min-height: 66px;
   background: var(--jt-card);
@@ -437,7 +437,9 @@ body {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.82rem;
   line-height: 1.55;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   max-height: 430px;
 }
 
@@ -501,7 +503,7 @@ body {
 }
 
 /* Table */
-.jt-table-wrap { width: 100%; overflow-x: auto; }
+.jt-table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
 .jt-table {
   width: 100%;
@@ -605,11 +607,25 @@ body {
 
 .jt-footer p { margin: 0; }
 
-@media (max-width: 920px) {
+@media (max-width: 960px) {
   .jt-shell { grid-template-columns: 1fr; }
   .jt-sidebar { display: none; }
-  .jt-sidebar.is-open { display: flex; position: fixed; inset: 48px 0 0 0; z-index: 900; width: min(280px, 85vw); overflow-y: auto; }
+  .jt-sidebar.is-open { display: flex; position: fixed; inset: 0 auto 0 0; z-index: 1060; width: min(285px, 86vw); overflow-y: auto; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35); }
   .jt-mobile-btn { display: inline-flex; align-items: center; }
   .jt-grid-2,
   .jt-grid-3 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .jt-header { padding: 0.55rem 0.85rem; gap: 0.5rem; }
+  .jt-header-sub { display: none; }
+  .jt-header-right { width: 100%; }
+  .jt-header-right .jbtn { flex: 1 1 auto; }
+  .jt-main { padding: 1rem 0.85rem 2.5rem; }
+  .jt-hero { padding: 1.35rem 1.1rem; gap: 1rem; }
+  .jt-hero-img { width: 148px; }
+  .jt-card { padding: 1rem; }
+  .jt-pre { font-size: 0.76rem; padding: 0.8rem; }
+  .jt-table th, .jt-table td { padding: 0.65rem 0.55rem; font-size: 0.82rem; }
+  .jt-modal-head, .jt-modal-body { padding: 0.95rem 1rem; }
 }

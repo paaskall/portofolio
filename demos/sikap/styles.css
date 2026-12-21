@@ -143,7 +143,7 @@ body {
 
 .sk-topbar {
   position: sticky;
-  top: 48px;
+  top: var(--demo-bar-h, 48px);
   z-index: 400;
   min-height: 70px;
   background: var(--sk-white);
@@ -261,7 +261,9 @@ body {
 /* Underline Tabs (Exact keuangan/dashboard.blade.php) */
 .sk-tabs {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   gap: 0.35rem;
   border-bottom: 1px solid var(--sk-border);
   margin-bottom: 1.5rem;
@@ -278,6 +280,8 @@ body {
   font-family: inherit;
   font-size: 0.875rem;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .sk-tab:hover { color: var(--sk-text); }
@@ -535,9 +539,17 @@ body {
 .sk-progress-fill--red { background: var(--sk-red); }
 
 /* 12-Month Dual-Bar Chart */
+.sk-chart-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .sk-chart-wrap {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(38px, 1fr));
+  min-width: 520px;
   gap: 0.45rem;
   align-items: end;
   min-height: 210px;
@@ -610,7 +622,7 @@ body {
 .sk-badge--purple { background: var(--sk-purple-bg); color: var(--sk-purple); border: 1px solid #ddd6fe; }
 
 /* Tables */
-.sk-table-wrap { width: 100%; overflow-x: auto; }
+.sk-table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
 .sk-table {
   width: 100%;
@@ -757,22 +769,39 @@ body {
   .sk-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 920px) {
+@media (max-width: 960px) {
   .sk-shell { grid-template-columns: 1fr; }
   .sk-sidebar { display: none; }
-  .sk-sidebar.is-open { display: flex; position: fixed; inset: 48px 0 0 0; z-index: 900; width: min(280px, 85vw); overflow-y: auto; }
+  .sk-sidebar.is-open { display: flex; position: fixed; inset: 0 auto 0 0; z-index: 1060; width: min(285px, 86vw); overflow-y: auto; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35); }
   .sk-mobile-btn { display: inline-flex; align-items: center; }
   .sk-brand-sep,
   .sk-brand-full { display: none; }
   .sk-grid-2,
   .sk-grid-3 { grid-template-columns: 1fr; }
-  .sk-chart-wrap { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .sk-topbar { padding: 0.5rem 0.85rem; min-height: 60px; gap: 0.5rem; }
+  .sk-topbar-left { gap: 0.45rem; }
+  .sk-logo { width: 28px; height: 28px; }
+  .sk-role-select { max-width: 155px; font-size: 0.78rem; text-overflow: ellipsis; }
+  .sk-main { padding: 1rem 0.85rem 2.5rem; }
+  .sk-card-pad { padding: 1rem; }
+  .sk-bulan-banner { padding: 0.95rem 1rem; }
+  .sk-table th, .sk-table td { padding: 0.65rem 0.55rem; font-size: 0.82rem; }
+  .sk-cal-day { min-height: 44px; padding: 0.25rem; font-size: 0.7rem; }
+  .sk-cal-day .sk-badge { padding: 0.1rem 0.28rem; font-size: 0.62rem; }
+  .sk-modal-head, .sk-modal-body { padding: 0.95rem 1rem; }
 }
 
 @media (max-width: 560px) {
   .sk-donut-grid,
   .sk-grid-4 { grid-template-columns: 1fr; }
-  .sk-role-select { max-width: 160px; }
+}
+
+@media (max-width: 400px) {
+  .sk-topbar-right { width: 100%; }
+  .sk-role-select { max-width: none; width: 100%; }
 }
 
 @media print {

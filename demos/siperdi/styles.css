@@ -37,7 +37,7 @@ body {
 /* Header */
 .sp-header {
   position: sticky;
-  top: 48px;
+  top: var(--demo-bar-h, 48px);
   z-index: 500;
   background: var(--sp-card);
   border-bottom: 1px solid var(--sp-border);
@@ -721,7 +721,9 @@ body {
 
 .sp-table-wrap {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .sp-table {
@@ -919,21 +921,38 @@ body {
 .sp-footer p { margin: 0; }
 
 @media (max-width: 1024px) {
-  .sp-nav { display: none; }
+  .sp-nav { display: none !important; }
   .sp-mobile-toggle { display: inline-flex; align-items: center; }
   .sp-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sp-cost-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sp-cost-row > select,
+  .sp-cost-row > input[data-row-field="keterangan"],
+  .sp-cost-row > button[data-remove-row] { grid-column: 1 / -1; }
 }
 
 @media (max-width: 720px) {
+  .sp-header-inner { padding: 0.45rem 0.85rem; gap: 0.5rem; flex-wrap: wrap; }
+  .sp-logo-lan,
+  .sp-brand-divider,
+  .sp-brand-sub { display: none; }
+  .sp-role-select { max-width: 155px; font-size: 0.78rem; text-overflow: ellipsis; }
+  .sp-main { padding: 1rem 0.85rem 2.5rem; }
+  .sp-hero { padding: 1.35rem 1.15rem; }
+  .sp-card { padding: 1rem; }
   .sp-grid-3,
   .sp-grid-4,
   .sp-form-grid,
   .sp-form-grid--2,
   .sp-sign-grid { grid-template-columns: 1fr; }
-  .sp-logo-lan,
-  .sp-brand-divider { display: none; }
-  .sp-role-select { max-width: 165px; }
+  .sp-table th, .sp-table td { padding: 0.65rem 0.6rem; font-size: 0.82rem; }
+  .sp-modal-head, .sp-modal-body { padding: 0.95rem 1rem; }
+}
+
+@media (max-width: 420px) {
+  .sp-header-right { width: 100%; justify-content: space-between; }
+  .sp-role-select { max-width: none; flex: 1 1 auto; min-width: 0; }
+  .sp-doc-item .sp-actions { width: 100%; }
+  .sp-doc-item .pbtn { flex: 1 1 auto; }
 }
 
 @media print {

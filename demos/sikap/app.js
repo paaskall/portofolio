@@ -370,6 +370,7 @@ function renderDashboard() {
               <span class="sk-badge sk-badge--emerald">Realisasi ${formatCompactRupiah(annual.realisasi)}</span>
             </div>
           </div>
+          <div class="sk-chart-scroll">
           <div class="sk-chart-wrap tabular-nums">
             ${state.months.map((m, idx) => {
               const t = getMonthTotals(m);
@@ -386,6 +387,7 @@ function renderDashboard() {
                 </div>
               `;
             }).join('')}
+          </div>
           </div>
         </div>
       </section>
@@ -1111,9 +1113,22 @@ function init() {
     showToast(`Peran SIKAP beralih ke ${getRoleObj().label} (${getRoleObj().name}).`, 'info');
   });
 
+  const skBackdrop = document.getElementById('skDrawerBackdrop');
+  const closeSkDrawer = () => {
+    sidebarEl.classList.remove('is-open');
+    skBackdrop?.classList.remove('is-open');
+    mobileBtn.setAttribute('aria-expanded', 'false');
+  };
+
   mobileBtn.addEventListener('click', () => {
     const isOpen = sidebarEl.classList.toggle('is-open');
+    skBackdrop?.classList.toggle('is-open', isOpen);
     mobileBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+  document.getElementById('skCloseSidebarBtn')?.addEventListener('click', closeSkDrawer);
+  skBackdrop?.addEventListener('click', closeSkDrawer);
+  sideNavEl.addEventListener('click', (e) => {
+    if (e.target.closest('[data-page]')) closeSkDrawer();
   });
 
   modalClose.addEventListener('click', closeModal);

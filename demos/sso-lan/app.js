@@ -538,15 +538,19 @@ function renderPortalShell() {
   else if (state.activeTab === 'apps') bodyHtml = renderAppsTab();
 
   rootEl.innerHTML = `
+    <div id="ssoDrawerBackdrop" class="demo-drawer-backdrop ${mobileSidebarOpen ? 'is-open' : ''}"></div>
     <div class="sso-shell">
       <aside class="sso-sidebar ${mobileSidebarOpen ? 'is-open' : ''}" aria-label="Menu samping SSO Portal">
         <div>
-          <div class="sso-side-brand">
-            <img src="../assets/logo-lanri.png" alt="Logo LAN RI" width="181" height="220" class="sso-side-logo">
-            <div>
-              <span class="sso-side-title">SSO PORTAL</span>
-              <span class="sso-side-sub">LAN RI · Pusjar SKMP</span>
+          <div class="sso-side-brand" style="justify-content:space-between">
+            <div style="display:flex;align-items:center;gap:0.75rem;min-width:0">
+              <img src="../assets/logo-lanri.png" alt="Logo LAN RI" width="181" height="220" class="sso-side-logo">
+              <div>
+                <span class="sso-side-title">SSO PORTAL</span>
+                <span class="sso-side-sub">LAN RI · Pusjar SKMP</span>
+              </div>
             </div>
+            <button type="button" id="ssoCloseSidebarBtn" class="demo-drawer-close" aria-label="Tutup menu samping">×</button>
           </div>
 
           <div class="sso-side-group">
@@ -637,6 +641,16 @@ function renderPortalShell() {
 function bindPortalHandlers(user) {
   document.getElementById('ssoMobileMenuBtn')?.addEventListener('click', () => {
     mobileSidebarOpen = !mobileSidebarOpen;
+    renderPortalShell();
+  });
+
+  document.getElementById('ssoCloseSidebarBtn')?.addEventListener('click', () => {
+    mobileSidebarOpen = false;
+    renderPortalShell();
+  });
+
+  document.getElementById('ssoDrawerBackdrop')?.addEventListener('click', () => {
+    mobileSidebarOpen = false;
     renderPortalShell();
   });
 

@@ -71,6 +71,7 @@ function closeModal() {
 function setView(viewName) {
   state.activeView = viewName;
   sidebarEl.classList.remove('is-open');
+  document.getElementById('jtDrawerBackdrop')?.classList.remove('is-open');
   mobileBtn.setAttribute('aria-expanded', 'false');
   persist();
   updateNavState();
@@ -814,10 +815,20 @@ function init() {
     setView('playground');
   });
 
+  const jtBackdrop = document.getElementById('jtDrawerBackdrop');
+  const closeJtDrawer = () => {
+    sidebarEl.classList.remove('is-open');
+    jtBackdrop?.classList.remove('is-open');
+    mobileBtn.setAttribute('aria-expanded', 'false');
+  };
+
   mobileBtn.addEventListener('click', () => {
     const isOpen = sidebarEl.classList.toggle('is-open');
+    jtBackdrop?.classList.toggle('is-open', isOpen);
     mobileBtn.setAttribute('aria-expanded', String(isOpen));
   });
+  document.getElementById('jtCloseSidebarBtn')?.addEventListener('click', closeJtDrawer);
+  jtBackdrop?.addEventListener('click', closeJtDrawer);
 
   modalClose.addEventListener('click', closeModal);
   modalBackdrop.addEventListener('click', (e) => {
