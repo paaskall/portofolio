@@ -1,0 +1,293 @@
+/* ==========================================================================
+   Shared Demo Banner, Toast, Modal & Accessibility Utilities
+   Consistent top demo control bar across all 4 standalone interactive demos
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a[href],
+button:not(:disabled),
+select:not(:disabled),
+summary,
+label[for],
+[role="tab"] {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Skip Link */
+.demo-skip-link {
+  position: fixed;
+  top: -100%;
+  left: 0.75rem;
+  z-index: 2000;
+  background: #141413;
+  color: #f4f2ec;
+  padding: 0.65rem 1rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.demo-skip-link:focus {
+  top: 0.75rem;
+}
+
+/* Persistent Top Demo Control Bar (Archival Charcoal + Vermilion Motif) */
+.demo-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #141413;
+  color: #f4f2ec;
+  border-bottom: 1px solid #2e2d29;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.demo-topbar-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  min-height: 48px;
+  padding: 0.4rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.demo-topbar-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.demo-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0.35rem 0.75rem;
+  background: #242421;
+  color: #f4f2ec;
+  border: 1px solid #3f3e39;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.demo-back-link:hover {
+  background: #a82d15;
+  border-color: #a82d15;
+  color: #ffffff;
+}
+
+.demo-back-link:focus-visible {
+  outline: 2px solid #f06d4f;
+  outline-offset: 2px;
+}
+
+.demo-badge-dot {
+  width: 8px;
+  height: 8px;
+  background: #f06d4f;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.demo-topbar-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8125rem;
+  color: #d6d1c6;
+}
+
+.demo-topbar-meta strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.demo-topbar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.demo-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  color: #d6d1c6;
+}
+
+.demo-switcher select {
+  min-height: 36px;
+  padding: 0.3rem 0.65rem;
+  background: #242421;
+  color: #f4f2ec;
+  border: 1px solid #3f3e39;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.demo-reset-btn {
+  min-height: 36px;
+  padding: 0.35rem 0.75rem;
+  background: transparent;
+  color: #f4f2ec;
+  border: 1px solid #4a4944;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.demo-reset-btn:hover {
+  background: #2b2a26;
+  border-color: #f4f2ec;
+}
+
+/* Shared Toast Region */
+.demo-toast-region {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1600;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: min(380px, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+.demo-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: #0f172a;
+  color: #ffffff;
+  border-radius: 8px;
+  border-left: 4px solid #3b82f6;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.demo-toast--success {
+  border-left-color: #10b981;
+}
+
+.demo-toast--warning {
+  border-left-color: #f59e0b;
+}
+
+.demo-toast--error {
+  border-left-color: #ef4444;
+}
+
+.demo-toast-close {
+  background: transparent;
+  border: none;
+  color: #cbd5e1;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0.2rem 0.35rem;
+  min-width: 28px;
+  min-height: 28px;
+  border-radius: 4px;
+}
+
+.demo-toast-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+/* Shared Skeleton Shimmer */
+.demo-skeleton-box {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: demoShimmer 1.1s linear infinite;
+  border-radius: 6px;
+}
+
+@keyframes demoShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .demo-topbar-meta .demo-note-full {
+    display: none;
+  }
+}

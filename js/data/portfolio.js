@@ -22,7 +22,6 @@ export const PROJECTS = [
       { key: 'Validasi', value: 'Standar ISO 6346 dan data jembatan timbang' },
       { key: 'Aplikasi', value: 'Desktop PyQt5 terhubung ke MySQL' },
     ],
-    repoUrl: 'https://github.com/paaskall/ContainerID-OCR-YOLOV8-Version2',
   },
   {
     id: 'pelindo-simoniq',
@@ -35,7 +34,8 @@ export const PROJECTS = [
     stack: 'Laravel, PHP, MySQL, REST API',
     description:
       'Dashboard real-time untuk memantau kesiapan alat operasional di terminal PT Pelindo Regional 4. Tim lapangan dapat mengecek status alat siap pakai, riwayat perawatan, dan potensi kerusakan secara cepat tanpa pencatatan manual.',
-    repoUrl: 'https://github.com/paaskall/Monitoring-kesiapan-alat-PT-Pelindo-Persero-Regional-4-V3',
+    demoUrl: 'demos/simoniq/index.html',
+    demoLabel: 'Buka Demo',
   },
   {
     id: 'siperdi',
@@ -48,7 +48,8 @@ export const PROJECTS = [
     stack: 'Laravel, Tailwind CSS, Vite, MySQL',
     description:
       'Aplikasi web untuk mencatat, memverifikasi, dan merapikan administrasi perjalanan dinas agar alur pelaporan di instansi berjalan lebih cepat dan tertata.',
-    repoUrl: 'https://github.com/paaskall/SiPerdi-Sistem-Informasi-Perjalanan-Dinas-',
+    demoUrl: 'demos/siperdi/index.html',
+    demoLabel: 'Buka Demo',
   },
   {
     id: 'sso-lan',
@@ -61,7 +62,8 @@ export const PROJECTS = [
     stack: 'PHP, Laravel, Single Sign-On',
     description:
       'Layanan Single Sign-On pada jaringan lokal (LAN) Pusjar SKMP supaya pegawai cukup login satu kali untuk berpindah antar aplikasi internal.',
-    repoUrl: 'https://github.com/paaskall/SSO-LAN_Pusjar_SKMP',
+    demoUrl: 'demos/sso-lan/index.html',
+    demoLabel: 'Buka Demo',
   },
   {
     id: 'keuangan-skmp',
@@ -69,12 +71,27 @@ export const PROJECTS = [
     featured: false,
     category: 'web',
     categoryLabel: 'Sistem Web',
-    title: 'Sistem Keuangan & Anggaran',
-    context: 'Pusjar SKMP',
-    stack: 'Laravel, PHP, MySQL',
+    title: 'SIKAP: Sistem Keuangan & Anggaran',
+    context: 'Pusjar SKMP LAN RI',
+    stack: 'Laravel, PHP, MySQL, Gemini AI',
     description:
-      'Aplikasi pengelolaan keuangan dan anggaran untuk mencatat pengeluaran, memantau realisasi program, dan membantu tim melihat serapan anggaran dengan lebih jelas.',
-    repoUrl: 'https://github.com/paaskall/Sistem-Informasi-Keuangan-Anggaran-Pusjar-SKMP',
+      'Aplikasi pengelolaan keuangan dan anggaran untuk mencatat target dan realisasi belanja, memantau paket pengadaan, penerimaan PNBP, serta rekomendasi prioritas realisasi dengan analisa AI.',
+    demoUrl: 'demos/sikap/index.html',
+    demoLabel: 'Buka Demo',
+  },
+  {
+    id: 'jagoan-terbang',
+    index: '06',
+    featured: false,
+    category: 'web',
+    categoryLabel: 'RESTful API & Sistem Web',
+    title: 'JagoanTerbang: RESTful API Penerbangan',
+    context: 'Portal API & dokumentasi pengembang',
+    stack: 'Laravel, PHP, Laravel Sanctum, REST API, JSON',
+    description:
+      'Layanan RESTful API data penerbangan Indonesia dengan autentikasi Bearer Token (Laravel Sanctum), dokumentasi endpoint interaktif, dan filter rute berdasarkan kota asal, tujuan, serta maskapai.',
+    demoUrl: 'demos/jagoan-terbang/index.html',
+    demoLabel: 'Buka Demo',
   },
 ];
 

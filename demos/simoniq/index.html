@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo SiMONIQ | Monitoring Kesiapan Alat PT Pelindo Regional 4</title>
+  <meta name="description" content="Demo interaktif SiMONIQ, sistem monitoring kesiapan alat operasional PT Pelindo (Persero) Regional 4.">
+  <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/demo-shell.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#appMain" class="demo-skip-link">Lewati ke konten aplikasi</a>
+
+  <!-- Persistent Portfolio Demo Bar -->
+  <div class="demo-topbar" role="region" aria-label="Kontrol mode demo">
+    <div class="demo-topbar-inner">
+      <div class="demo-topbar-left">
+        <a href="../../index.html#karya" class="demo-back-link">Kembali ke Portofolio</a>
+        <span class="demo-topbar-meta">
+          <span class="demo-badge-dot" aria-hidden="true"></span>
+          <strong>Mode Demo: SiMONIQ</strong>
+          <span class="demo-note-full">· Data simulasi lokal berbasis aplikasi asli</span>
+        </span>
+      </div>
+      <div class="demo-topbar-right">
+        <label class="demo-switcher" for="demoSwitcherSelect">
+          <span>Pindah Demo:</span>
+          <select id="demoSwitcherSelect" aria-label="Pilih demo aplikasi lain">
+            <option value="simoniq" selected>SiMONIQ (Pelindo)</option>
+            <option value="siperdi">SiPerdi (Perjalanan Dinas)</option>
+            <option value="sso-lan">SSO LAN (Pusjar SKMP)</option>
+            <option value="sikap">SIKAP (Keuangan)</option>
+            <option value="jagoan-terbang">JagoanTerbang (REST API)</option>
+          </select>
+        </label>
+        <button type="button" id="demoResetBtn" class="demo-reset-btn">Reset Data Demo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SiMONIQ Application Navbar -->
+  <header class="sim-header">
+    <div class="sim-header-inner">
+      <div class="sim-brand">
+        <span class="sim-brand-mark" aria-hidden="true">SM</span>
+        <div>
+          <span class="sim-brand-name">SiMONIQ</span>
+          <span class="sim-brand-sub">PT Pelindo (Persero) Regional 4</span>
+        </div>
+      </div>
+
+      <nav class="sim-nav" aria-label="Navigasi modul SiMONIQ">
+        <button type="button" class="sim-nav-btn" data-view="dashboard" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="sim-nav-btn" data-view="daily">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span>Daily Report</span>
+        </button>
+        <button type="button" class="sim-nav-btn" data-view="monthly">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+          <span>Monthly Report</span>
+        </button>
+        <button type="button" class="sim-nav-btn" data-view="history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Equipment History</span>
+        </button>
+        <button type="button" class="sim-nav-btn" data-view="breakdown">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          <span>Breakdown List</span>
+          <span class="sim-nav-count tabular-nums" id="navBreakdownCount">0</span>
+        </button>
+      </nav>
+
+      <div class="sim-header-right">
+        <div class="sim-user-pill">
+          <span class="sim-user-avatar" aria-hidden="true">SA</span>
+          <label for="roleSelect" class="sr-only">Pilih peran pengguna simulasi</label>
+          <select id="roleSelect" class="sim-role-select" title="Ganti hak akses terminal">
+            <option value="super_admin">Super Administrator</option>
+            <option value="makassar">Admin Makassar</option>
+            <option value="balikpapan">Admin Balikpapan</option>
+          </select>
+        </div>
+        <button
+          type="button"
+          id="mobileNavToggle"
+          class="sim-mobile-toggle"
+          aria-expanded="false"
+          aria-controls="mobileNavDrawer"
+        >
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileNavDrawer" class="sim-mobile-drawer" aria-label="Navigasi mobile SiMONIQ" hidden>
+      <button type="button" class="sim-mobile-link" data-view="dashboard">Dashboard</button>
+      <button type="button" class="sim-mobile-link" data-view="daily">Daily Report</button>
+      <button type="button" class="sim-mobile-link" data-view="monthly">Monthly Report</button>
+      <button type="button" class="sim-mobile-link" data-view="history">Equipment History</button>
+      <button type="button" class="sim-mobile-link" data-view="breakdown">Breakdown List</button>
+    </nav>
+  </header>
+
+  <main id="appMain" class="sim-main" tabindex="-1"></main>
+
+  <footer class="sim-footer">
+    <div class="sim-footer-inner">
+      <p>SiMONIQ · Sistem Monitoring Kesiapan Alat · PT Pelindo (Persero) Regional 4</p>
+      <p>Simulasi antarmuka portofolio Paskal Arvito Weni</p>
+    </div>
+  </footer>
+
+  <!-- Modal Backdrop & Dialog -->
+  <div id="simModalBackdrop" class="sim-modal-backdrop" hidden>
+    <div
+      id="simModalDialog"
+      class="sim-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="simModalTitle"
+    >
+      <div class="sim-modal-head">
+        <h2 id="simModalTitle" class="sim-modal-title">Detail</h2>
+        <button type="button" id="simModalClose" class="sim-modal-close" aria-label="Tutup dialog">×</button>
+      </div>
+      <div id="simModalBody" class="sim-modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

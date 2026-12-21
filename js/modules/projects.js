@@ -9,11 +9,9 @@ function createEl(tag, className = '', text = '') {
   return el;
 }
 
-function createExternalLink(url, className, label, ariaLabel = '') {
+function createDemoLink(url, className, label, ariaLabel = '') {
   const link = createEl('a', className, label);
   link.href = url;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
   if (ariaLabel) link.setAttribute('aria-label', ariaLabel);
   return link;
 }
@@ -44,14 +42,19 @@ function buildFeaturedProject(project) {
   mainCol.append(
     createEl('p', 'featured-kicker', `${project.index} · Proyek Utama · ${project.categoryLabel}`),
     createEl('h3', 'featured-title', project.title),
-    createEl('p', 'featured-desc', project.description),
-    createExternalLink(
-      project.repoUrl,
-      'btn btn--primary',
-      'Lihat Kode di GitHub',
-      `Lihat repositori GitHub untuk ${project.title}`
-    )
+    createEl('p', 'featured-desc', project.description)
   );
+
+  if (project.demoUrl) {
+    mainCol.appendChild(
+      createDemoLink(
+        project.demoUrl,
+        'btn btn--primary',
+        project.demoLabel || 'Buka Demo',
+        `Buka demo interaktif untuk ${project.title}`
+      )
+    );
+  }
 
   const specsCol = createEl('dl', 'featured-specs');
   (project.specs || []).forEach(({ key, value }) => {
@@ -83,13 +86,17 @@ function buildIndexRow(project, expandedIds, onToggle) {
   detailBtn.setAttribute('aria-controls', detailId);
   detailBtn.addEventListener('click', () => onToggle(project.id));
 
-  const codeLink = createExternalLink(
-    project.repoUrl,
-    'row-btn',
-    'GitHub',
-    `Lihat kode sumber ${project.title} di GitHub`
-  );
-  actions.append(detailBtn, codeLink);
+  actions.appendChild(detailBtn);
+
+  if (project.demoUrl) {
+    const demoLink = createDemoLink(
+      project.demoUrl,
+      'row-btn row-btn--demo',
+      project.demoLabel || 'Buka Demo',
+      `Buka demo interaktif aplikasi ${project.title}`
+    );
+    actions.appendChild(demoLink);
+  }
 
   head.append(
     createEl('span', 'project-num', project.index),
@@ -232,7 +239,7 @@ export function initProjects({ skeletonDelayMs = 300 } = {}) {
     }
 
     const includeFeatured = activeCategory === 'all' || activeCategory === 'cv';
-    const rowCount = activeCategory === 'cv' ? 0 : 4;
+    const rowCount = activeCategory === 'cv' ? 0 : 5;
 
     listRoot.setAttribute('aria-busy', 'true');
     listRoot.replaceChildren(buildProjectsSkeleton({ includeFeatured, rowCount }));

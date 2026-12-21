@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo SSO Portal | LAN RI Pusjar SKMP</title>
+  <meta name="description" content="Demo interaktif SSO LAN Pusjar SKMP, portal Single Sign-On OAuth2 PKCE terintegrasi untuk aplikasi internal LAN RI.">
+  <link rel="icon" href="../assets/logo-lanri.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/demo-shell.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#ssoAppRoot" class="demo-skip-link">Lewati ke konten portal</a>
+
+  <div class="demo-topbar" role="region" aria-label="Kontrol mode demo">
+    <div class="demo-topbar-inner">
+      <div class="demo-topbar-left">
+        <a href="../../index.html#karya" class="demo-back-link">Kembali ke Portofolio</a>
+        <span class="demo-topbar-meta">
+          <span class="demo-badge-dot" aria-hidden="true"></span>
+          <strong>Mode Demo: SSO LAN Pusjar SKMP</strong>
+          <span class="demo-note-full">· Simulasi OAuth2 PKCE, App Launcher, dan Single Logout</span>
+        </span>
+      </div>
+      <div class="demo-topbar-right">
+        <label class="demo-switcher" for="demoSwitcherSelect">
+          <span>Pindah Demo:</span>
+          <select id="demoSwitcherSelect" aria-label="Pilih demo aplikasi lain">
+            <option value="simoniq">SiMONIQ (Pelindo)</option>
+            <option value="siperdi">SiPerdi (Perjalanan Dinas)</option>
+            <option value="sso-lan" selected>SSO LAN (Pusjar SKMP)</option>
+            <option value="sikap">SIKAP (Keuangan)</option>
+            <option value="jagoan-terbang">JagoanTerbang (REST API)</option>
+          </select>
+        </label>
+        <button type="button" id="demoResetBtn" class="demo-reset-btn">Reset Data Demo</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ssoAppRoot"></div>
+
+  <div id="ssoModalBackdrop" class="sso-modal-backdrop" hidden>
+    <div class="sso-modal" role="dialog" aria-modal="true" aria-labelledby="ssoModalTitle">
+      <div class="sso-modal-head">
+        <h2 id="ssoModalTitle" class="sso-modal-title">Detail</h2>
+        <button type="button" id="ssoModalClose" class="sso-modal-close" aria-label="Tutup dialog">×</button>
+      </div>
+      <div id="ssoModalBody" class="sso-modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

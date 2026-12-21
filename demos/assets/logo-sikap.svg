@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Logo SIKAP">
+  <defs>
+    <linearGradient id="sikap-shield-grad" x1="10" y1="6" x2="54" y2="59" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0C74B3"/>
+      <stop offset="55%" stop-color="#0A669D"/>
+      <stop offset="100%" stop-color="#064368"/>
+    </linearGradient>
+    <linearGradient id="sikap-cyan-grad" x1="28" y1="20" x2="36" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1FB6FF"/>
+      <stop offset="100%" stop-color="#0895E6"/>
+    </linearGradient>
+    <linearGradient id="sikap-gold-grad" x1="39" y1="9" x2="47" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7CF1B"/>
+      <stop offset="100%" stop-color="#E2B000"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Open-Crown Architectural Shield Frame (Tata Kelola & Akuntabilitas) -->
+  <path d="M35.2 6.6L33.3 5.9C32.5 5.6 31.5 5.6 30.7 5.9L10.7 12.7C9.4 13.2 8.5 14.4 8.5 15.8V31C8.5 45.2 19.2 54 31 58.7C31.6 59 32.4 59 33 58.7C44.8 54 55.5 45.2 55.5 31V22.4C55.5 21.7 54.8 21.2 54.1 21.5L50.8 22.6C50.4 22.7 50.1 23.1 50.1 23.6V31C50.1 42.6 41.8 49.5 32 53.3C22.2 49.5 13.9 42.6 13.9 31V17.3L32 11.1L34.7 12.1C35.3 12.3 35.9 11.9 35.9 11.2V7.6C35.9 7.1 35.6 6.7 35.2 6.6Z" fill="url(#sikap-shield-grad)"/>
+
+  <!-- Bar 1: Planning & Target Baseline (Institutional Blue) -->
+  <path d="M17.1 31.1C17.1 30.4 17.6 29.8 18.2 29.6L23.6 27.8C24.3 27.5 24.9 28 24.9 28.7V45C24.9 45.7 24.2 46.2 23.5 45.8C20.5 44.1 18.3 41.9 17.3 39.4C17.2 39 17.1 38.6 17.1 38.1V31.1Z" fill="#0A669D"/>
+
+  <!-- Bar 2: Active Budget Realization (Brand Cyan) -->
+  <path d="M28.1 23.3C28.1 22.6 28.6 22 29.2 21.8L34.6 20C35.3 19.7 35.9 20.2 35.9 20.9V47.1C35.9 47.6 35.6 48.1 35.1 48.3L32.6 49.5C32.2 49.7 31.8 49.7 31.4 49.5L28.9 48.3C28.4 48.1 28.1 47.6 28.1 47.1V23.3Z" fill="url(#sikap-cyan-grad)"/>
+
+  <!-- Bar 3: 100% Absorption Milestone (Brand Gold, crests through open crown) -->
+  <path d="M39.1 12.5C39.1 11.8 39.6 11.2 40.2 11L45.6 9.2C46.3 8.9 46.9 9.4 46.9 10.1V38.1C46.9 38.6 46.8 39 46.7 39.4C45.7 41.9 43.5 44.1 40.5 45.8C39.8 46.2 39.1 45.7 39.1 45V12.5Z" fill="url(#sikap-gold-grad)"/>
+</svg>

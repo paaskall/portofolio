@@ -1,0 +1,754 @@
+/* ==========================================================================
+   SSO Portal Stylesheet
+   Brand: LAN RI · Pusjar SKMP Single Sign-On Portal
+   Palette: Deep Navy Sidebar (#172554 -> #1e40af), Clean Neutral (#f9fafb)
+   ========================================================================== */
+
+:root {
+  --sso-navy-950: #172554;
+  --sso-navy-900: #1e3a8a;
+  --sso-navy-800: #1e40af;
+  --sso-blue-600: #2563eb;
+  --sso-blue-soft: #eff6ff;
+
+  --sso-bg: #f9fafb;
+  --sso-card: #ffffff;
+  --sso-muted: #f3f4f6;
+  --sso-border: #e5e7eb;
+  --sso-border-strong: #9ca3af;
+
+  --sso-text: #111827;
+  --sso-sub: #4b5563;
+
+  --sso-red: #dc2626;
+  --sso-red-dark: #b91c1c;
+  --sso-amber: #b45309;
+  --sso-amber-bg: #fffbeb;
+  --sso-emerald: #047857;
+  --sso-emerald-bg: #ecfdf5;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--sso-bg);
+  color: var(--sso-text);
+  line-height: 1.55;
+}
+
+/* Portal Shell */
+.sso-shell {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  min-height: calc(100vh - 48px);
+}
+
+.sso-sidebar {
+  background: linear-gradient(180deg, var(--sso-navy-950) 0%, var(--sso-navy-900) 55%, var(--sso-navy-800) 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem 1rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sso-side-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.35rem 1.1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 1rem;
+}
+
+.sso-side-logo {
+  width: 34px;
+  height: auto;
+  filter: brightness(0) invert(1);
+  flex-shrink: 0;
+}
+
+.sso-side-title {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.sso-side-sub {
+  display: block;
+  font-size: 0.74rem;
+  color: #bfdbfe;
+}
+
+.sso-side-group {
+  margin-bottom: 1.1rem;
+}
+
+.sso-side-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #93c5fd;
+  padding: 0 0.65rem;
+  margin: 0 0 0.4rem;
+}
+
+.sso-side-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  margin-bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: transparent;
+  color: #dbeafe;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: left;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sso-side-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.sso-side-btn[aria-current="page"] {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.sso-side-footer {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.75rem;
+  color: #bfdbfe;
+}
+
+/* Main Right Column */
+.sso-content-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sso-header {
+  position: sticky;
+  top: 48px;
+  z-index: 400;
+  background: var(--sso-card);
+  border-bottom: 1px solid var(--sso-border);
+  padding: 0.6rem 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sso-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sso-lan-logo {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+}
+
+.sso-header-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.sso-header-sub {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--sso-sub);
+}
+
+.sso-header-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.sso-user-select {
+  min-height: 44px;
+  padding: 0.35rem 0.65rem;
+  background: var(--sso-blue-soft);
+  color: var(--sso-navy-900);
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.sso-mobile-menu-btn {
+  display: none;
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  background: var(--sso-navy-900);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.sso-main {
+  padding: 1.5rem 1.35rem 3rem;
+  flex: 1;
+}
+
+/* Welcome Banner (Exact dashboard.blade.php with soft light circles) */
+.sso-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #1e3a8a 0%, #1d4ed8 55%, #3b82f6 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 12px 28px rgba(30, 58, 138, 0.22);
+}
+
+.sso-banner::before,
+.sso-banner::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(42px);
+}
+
+.sso-banner::before {
+  top: -4rem;
+  right: -4rem;
+  width: 16rem;
+  height: 16rem;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.sso-banner::after {
+  bottom: -5rem;
+  right: -8rem;
+  width: 20rem;
+  height: 20rem;
+  background: rgba(96, 165, 250, 0.22);
+}
+
+.sso-banner h1 {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+  font-weight: 800;
+}
+
+.sso-banner p {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-size: 0.9rem;
+  color: #dbeafe;
+  max-width: 62ch;
+}
+
+/* Header User Profile Pill (Exact layouts/portal.blade.php) */
+.sso-profile-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.3rem 0.75rem 0.3rem 0.4rem;
+  border-radius: 999px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+}
+
+.sso-profile-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* App Launcher Grid (Exact dashboard.blade.php w-14 h-14 rounded-2xl cards) */
+.sso-app-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.sso-app-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  background: var(--sso-card);
+  border: 1px solid #f3f4f6;
+  border-radius: 16px;
+  padding: 1.4rem;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sso-app-card:hover {
+  transform: translateY(-4px);
+  border-color: #bfdbfe;
+  box-shadow: 0 20px 32px rgba(15, 23, 42, 0.1);
+}
+
+.sso-app-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 10px 18px rgba(15, 23, 42, 0.14);
+  flex-shrink: 0;
+}
+
+.sso-app-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.sso-link--emerald { color: #059669; }
+.sso-link--teal { color: #0d9488; }
+.sso-link--blue { color: #2563eb; }
+.sso-link--indigo { color: #4f46e5; }
+.sso-link--purple { color: #7c3aed; }
+.sso-link--orange { color: #ea580c; }
+.sso-link--pink { color: #db2777; }
+.sso-link--muted { color: #6b7280; }
+
+.sso-side-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.sso-color--emerald { background: linear-gradient(135deg, #10b981, #047857); }
+.sso-color--teal { background: linear-gradient(135deg, #14b8a6, #0f766e); }
+.sso-color--blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+.sso-color--indigo { background: linear-gradient(135deg, #6366f1, #4338ca); }
+.sso-color--purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+.sso-color--orange { background: linear-gradient(135deg, #f97316, #c2410c); }
+.sso-color--pink { background: linear-gradient(135deg, #ec4899, #be185d); }
+.sso-color--red { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+
+.sso-app-name {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.sso-app-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--sso-sub);
+}
+
+/* Badges & Buttons */
+.sso-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sso-pill--active { background: var(--sso-emerald-bg); color: var(--sso-emerald); border: 1px solid #a7f3d0; }
+.sso-pill--soon { background: var(--sso-amber-bg); color: var(--sso-amber); border: 1px solid #fde68a; }
+.sso-pill--blue { background: var(--sso-blue-soft); color: var(--sso-navy-900); border: 1px solid #bfdbfe; }
+.sso-pill--gray { background: var(--sso-muted); color: var(--sso-sub); border: 1px solid var(--sso-border); }
+
+.ubtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ubtn--sm {
+  min-height: 38px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+.ubtn--primary { background: var(--sso-navy-800); color: #ffffff; }
+.ubtn--primary:hover { background: var(--sso-navy-900); }
+
+.ubtn--danger { background: var(--sso-red); color: #ffffff; }
+.ubtn--danger:hover { background: var(--sso-red-dark); }
+
+.ubtn--outline { background: var(--sso-card); color: var(--sso-text); border-color: var(--sso-border); }
+.ubtn--outline:hover { background: var(--sso-muted); border-color: var(--sso-border-strong); }
+
+.ubtn--emerald { background: var(--sso-emerald); color: #ffffff; }
+.ubtn--emerald:hover { background: #065f46; }
+
+/* Cards, Stats, Tables */
+.sso-card {
+  background: var(--sso-card);
+  border: 1px solid var(--sso-border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.sso-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.sso-card-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.sso-kpi-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.sso-kpi {
+  background: var(--sso-card);
+  border: 1px solid var(--sso-border);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.sso-kpi span {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sso-sub);
+}
+
+.sso-kpi strong {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--sso-navy-900);
+  margin-top: 0.2rem;
+}
+
+.sso-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.sso-endpoint-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.sso-endpoint {
+  padding: 0.75rem;
+  background: var(--sso-muted);
+  border: 1px solid var(--sso-border);
+  border-radius: 8px;
+}
+
+.sso-endpoint span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--sso-sub);
+  margin-bottom: 0.2rem;
+}
+
+.sso-endpoint code {
+  font-size: 0.8rem;
+  color: var(--sso-navy-900);
+  word-break: break-all;
+}
+
+.sso-alert-amber {
+  background: var(--sso-amber-bg);
+  border: 1px solid #fcd34d;
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.85rem;
+}
+
+.sso-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 0.85rem;
+}
+
+.sso-field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sso-sub);
+}
+
+.sso-input,
+.sso-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--sso-border);
+  border-radius: 8px;
+  background: var(--sso-card);
+  color: var(--sso-text);
+  font-family: inherit;
+  font-size: 0.875rem;
+}
+
+.sso-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.sso-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.sso-table th {
+  text-align: left;
+  padding: 0.75rem;
+  background: var(--sso-muted);
+  color: var(--sso-sub);
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-bottom: 1px solid var(--sso-border);
+}
+
+.sso-table td {
+  padding: 0.78rem 0.75rem;
+  border-bottom: 1px solid var(--sso-border);
+  vertical-align: middle;
+}
+
+.sso-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.sso-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+/* Split Login Screen (Faithful to auth/login.blade.php) */
+.sso-login-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 48px);
+}
+
+.sso-login-hero {
+  position: relative;
+  background: var(--sso-navy-950);
+  color: #ffffff;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.sso-login-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.28;
+}
+
+.sso-login-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  gap: 2rem;
+}
+
+.sso-login-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.sso-login-feat {
+  padding: 0.85rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.82rem;
+}
+
+.sso-login-feat strong {
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.sso-login-panel {
+  background: var(--sso-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+}
+
+.sso-login-box {
+  width: min(410px, 100%);
+}
+
+/* Modal */
+.sso-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(15, 23, 42, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.sso-modal-backdrop[hidden] { display: none; }
+
+.sso-modal {
+  width: min(640px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--sso-card);
+  border-radius: 12px;
+  border: 1px solid var(--sso-border);
+  box-shadow: 0 24px 50px rgba(15, 23, 42, 0.25);
+}
+
+.sso-modal-head {
+  position: sticky;
+  top: 0;
+  background: var(--sso-card);
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--sso-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sso-modal-title { margin: 0; font-size: 1.05rem; font-weight: 700; }
+
+.sso-modal-close {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--sso-border);
+  background: var(--sso-card);
+  color: var(--sso-text);
+  border-radius: 8px;
+  font-size: 1.25rem;
+}
+
+.sso-modal-body { padding: 1.25rem; }
+
+.sso-modal-footer {
+  margin-top: 1.15rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--sso-border);
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.sso-footer {
+  border-top: 1px solid var(--sso-border);
+  background: var(--sso-card);
+  padding: 1rem 1.35rem;
+  font-size: 0.8rem;
+  color: var(--sso-sub);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sso-footer p { margin: 0; }
+
+@media (max-width: 1120px) {
+  .sso-app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sso-kpi-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sso-endpoint-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .sso-shell { grid-template-columns: 1fr; }
+  .sso-sidebar { display: none; }
+  .sso-sidebar.is-open { display: flex; position: fixed; inset: 48px 0 0 0; z-index: 900; width: min(290px, 85vw); overflow-y: auto; }
+  .sso-mobile-menu-btn { display: inline-flex; align-items: center; }
+  .sso-grid-2,
+  .sso-login-grid { grid-template-columns: 1fr; }
+  .sso-login-hero { display: none; }
+}
+
+@media (max-width: 580px) {
+  .sso-app-grid,
+  .sso-kpi-5,
+  .sso-endpoint-grid { grid-template-columns: 1fr; }
+}

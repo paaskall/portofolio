@@ -225,6 +225,18 @@
   border-color: var(--bg-inverse);
 }
 
+.row-btn--demo {
+  background: var(--accent);
+  color: var(--accent-on);
+  border-color: var(--accent);
+}
+
+.row-btn--demo:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--accent-on);
+}
+
 .project-detail {
   padding: 0 0 1.4rem 64px;
   max-width: 72ch;

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo JagoanTerbang | Portal RESTful API Penerbangan Indonesia</title>
+  <meta name="description" content="Demo interaktif JagoanTerbang, portal RESTful API data penerbangan Indonesia dengan autentikasi Laravel Sanctum dan API Playground.">
+  <link rel="icon" href="../assets/logo-jagoanterbang.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/demo-shell.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#jtMain" class="demo-skip-link">Lewati ke konten JagoanTerbang</a>
+
+  <div class="demo-topbar" role="region" aria-label="Kontrol mode demo">
+    <div class="demo-topbar-inner">
+      <div class="demo-topbar-left">
+        <a href="../../index.html#karya" class="demo-back-link">Kembali ke Portofolio</a>
+        <span class="demo-topbar-meta">
+          <span class="demo-badge-dot" aria-hidden="true"></span>
+          <strong>Mode Demo: JagoanTerbang</strong>
+          <span class="demo-note-full">· Simulasi RESTful API Laravel Sanctum &amp; Playground lokal</span>
+        </span>
+      </div>
+      <div class="demo-topbar-right">
+        <label class="demo-switcher" for="demoSwitcherSelect">
+          <span>Pindah Demo:</span>
+          <select id="demoSwitcherSelect" aria-label="Pilih demo aplikasi lain">
+            <option value="simoniq">SiMONIQ (Pelindo)</option>
+            <option value="siperdi">SiPerdi (Perjalanan Dinas)</option>
+            <option value="sso-lan">SSO LAN (Pusjar SKMP)</option>
+            <option value="sikap">SIKAP (Keuangan)</option>
+            <option value="jagoan-terbang" selected>JagoanTerbang (REST API)</option>
+          </select>
+        </label>
+        <button type="button" id="demoResetBtn" class="demo-reset-btn">Reset Data Demo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="jt-shell">
+    <aside id="jtSidebar" class="jt-sidebar" aria-label="Navigasi JagoanTerbang">
+      <div>
+        <div class="jt-side-brand">
+          <img src="../assets/logo-jagoanterbang.png" alt="Logo JagoanTerbang" width="512" height="512" class="jt-logo">
+          <div>
+            <span class="jt-brand-name">JagoanTerbang</span>
+            <span class="jt-brand-sub">Flight RESTful API</span>
+          </div>
+        </div>
+
+        <nav id="jtNav" class="jt-nav" aria-label="Menu utama JagoanTerbang">
+          <p class="jt-nav-label">DEVELOPER PORTAL</p>
+          <button type="button" class="jt-nav-btn" data-view="overview" aria-current="page">Ringkasan &amp; API Key</button>
+          <button type="button" class="jt-nav-btn" data-view="playground">API Playground (Live)</button>
+          <button type="button" class="jt-nav-btn" data-view="docs">Dokumentasi Endpoint</button>
+          <button type="button" class="jt-nav-btn" data-view="flights">Explorer Data Penerbangan</button>
+          <p class="jt-nav-label">AUTENTIKASI SANCTUM</p>
+          <button type="button" class="jt-nav-btn" data-view="auth">Login / Daftar API Key</button>
+        </nav>
+      </div>
+
+      <div class="jt-side-footer" id="jtSideFooter"></div>
+    </aside>
+
+    <div class="jt-right">
+      <header class="jt-header">
+        <div class="jt-header-left">
+          <button type="button" id="jtMobileBtn" class="jt-mobile-btn" aria-expanded="false" aria-controls="jtSidebar">Menu</button>
+          <div>
+            <p id="jtHeaderTitle" class="jt-header-title">Ringkasan &amp; API Key</p>
+            <p class="jt-header-sub">Laravel Sanctum Bearer Token · Format JSON</p>
+          </div>
+        </div>
+        <div class="jt-header-right">
+          <button type="button" class="jbtn jbtn--sm jbtn--outline" id="jtQuickCopyTokenBtn">Salin API Key</button>
+          <button type="button" class="jbtn jbtn--sm jbtn--primary" id="jtQuickPlayBtn">Buka Playground</button>
+        </div>
+      </header>
+
+      <main id="jtMain" class="jt-main" tabindex="-1"></main>
+
+      <footer class="jt-footer">
+        <p>JagoanTerbang · RESTful API Penerbangan Indonesia · Laravel &amp; Sanctum</p>
+        <p>Demo portofolio interaktif Paskal Arvito Weni</p>
+      </footer>
+    </div>
+  </div>
+
+  <div id="jtModalBackdrop" class="jt-modal-backdrop" hidden>
+    <div class="jt-modal" role="dialog" aria-modal="true" aria-labelledby="jtModalTitle">
+      <div class="jt-modal-head">
+        <h2 id="jtModalTitle" class="jt-modal-title">Tambah Jadwal Penerbangan</h2>
+        <button type="button" id="jtModalClose" class="jt-modal-close" aria-label="Tutup dialog">×</button>
+      </div>
+      <div id="jtModalBody" class="jt-modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo SIKAP | Sistem Informasi Keuangan &amp; Anggaran Pusjar SKMP</title>
+  <meta name="description" content="Demo interaktif SIKAP, sistem pengelolaan target, realisasi anggaran, pengadaan, PNBP, task bulanan, dan analisa prioritas realisasi Pusjar SKMP LAN RI.">
+  <link rel="icon" href="../assets/favicon-sikap.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/demo-shell.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#sikapMain" class="demo-skip-link">Lewati ke konten SIKAP</a>
+
+  <div class="demo-topbar" role="region" aria-label="Kontrol mode demo">
+    <div class="demo-topbar-inner">
+      <div class="demo-topbar-left">
+        <a href="../../index.html#karya" class="demo-back-link">Kembali ke Portofolio</a>
+        <span class="demo-topbar-meta">
+          <span class="demo-badge-dot" aria-hidden="true"></span>
+          <strong>Mode Demo: SIKAP</strong>
+          <span class="demo-note-full">· Data seeder resmi Pusjar SKMP LAN RI (simulasi lokal)</span>
+        </span>
+      </div>
+      <div class="demo-topbar-right">
+        <label class="demo-switcher" for="demoSwitcherSelect">
+          <span>Pindah Demo:</span>
+          <select id="demoSwitcherSelect" aria-label="Pilih demo aplikasi lain">
+            <option value="simoniq">SiMONIQ (Pelindo)</option>
+            <option value="siperdi">SiPerdi (Perjalanan Dinas)</option>
+            <option value="sso-lan">SSO LAN (Pusjar SKMP)</option>
+            <option value="sikap" selected>SIKAP (Keuangan)</option>
+            <option value="jagoan-terbang">JagoanTerbang (REST API)</option>
+          </select>
+        </label>
+        <button type="button" id="demoResetBtn" class="demo-reset-btn">Reset Data Demo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sk-shell">
+    <aside id="skSidebar" class="sk-sidebar" aria-label="Menu samping SIKAP">
+      <div>
+        <div class="sk-side-head">
+          <img src="../assets/lan.png" alt="Logo LAN RI" width="232" height="107" class="sk-lan-img">
+        </div>
+        <nav id="skSideNav" class="sk-side-nav" aria-label="Navigasi modul SIKAP"></nav>
+      </div>
+      <div id="skSideFooter" class="sk-side-footer"></div>
+    </aside>
+
+    <div class="sk-right-col">
+      <header class="sk-topbar">
+        <div class="sk-topbar-left">
+          <button type="button" id="skMobileBtn" class="sk-mobile-btn" aria-expanded="false" aria-controls="skSidebar">Menu</button>
+          <img src="../assets/logo-sikap.svg" alt="Logo SIKAP" width="64" height="64" class="sk-logo">
+          <span class="sk-brand-name">SIKAP</span>
+          <span class="sk-brand-sep" aria-hidden="true"></span>
+          <span class="sk-brand-full">Sistem Informasi Keuangan &amp; Anggaran Pusjar SKMP</span>
+        </div>
+        <div class="sk-topbar-right">
+          <label for="skRoleSelect" class="sr-only">Ganti peran pengguna SIKAP</label>
+          <select id="skRoleSelect" class="sk-role-select" title="Simulasi peran pengguna">
+            <option value="keuangan">User Keuangan (Ahmad)</option>
+            <option value="pimpinan">Pimpinan (Monitoring)</option>
+            <option value="admin_keuangan">Admin Keuangan (Siti)</option>
+            <option value="user">User Viewer (Read-Only)</option>
+          </select>
+        </div>
+      </header>
+
+      <main id="sikapMain" class="sk-main" tabindex="-1"></main>
+
+      <footer class="sk-footer">
+        <p>© 2026 SIKAP · Sistem Informasi Keuangan &amp; Anggaran · Pusjar SKMP LAN RI</p>
+        <p>Demo portofolio interaktif Paskal Arvito Weni</p>
+      </footer>
+    </div>
+  </div>
+
+  <div id="skModalBackdrop" class="sk-modal-backdrop" hidden>
+    <div class="sk-modal" role="dialog" aria-modal="true" aria-labelledby="skModalTitle">
+      <div class="sk-modal-head">
+        <h2 id="skModalTitle" class="sk-modal-title">Detail</h2>
+        <button type="button" id="skModalClose" class="sk-modal-close" aria-label="Tutup dialog">×</button>
+      </div>
+      <div id="skModalBody" class="sk-modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

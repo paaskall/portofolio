@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo SiPerdi | Sistem Informasi Perjalanan Dinas LAN RI</title>
+  <meta name="description" content="Demo interaktif SiPerdi, sistem pengelolaan Uang Muka Kerja (UMK), dokumen SPPD, dan laporan perjalanan dinas LAN RI Puslatbang KMP.">
+  <link rel="icon" href="../assets/logo-siperdi.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/demo-shell.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#appMain" class="demo-skip-link">Lewati ke konten aplikasi</a>
+
+  <div class="demo-topbar" role="region" aria-label="Kontrol mode demo">
+    <div class="demo-topbar-inner">
+      <div class="demo-topbar-left">
+        <a href="../../index.html#karya" class="demo-back-link">Kembali ke Portofolio</a>
+        <span class="demo-topbar-meta">
+          <span class="demo-badge-dot" aria-hidden="true"></span>
+          <strong>Mode Demo: SiPerdi</strong>
+          <span class="demo-note-full">· Data simulasi berbasis aplikasi asli LAN RI Puslatbang KMP</span>
+        </span>
+      </div>
+      <div class="demo-topbar-right">
+        <label class="demo-switcher" for="demoSwitcherSelect">
+          <span>Pindah Demo:</span>
+          <select id="demoSwitcherSelect" aria-label="Pilih demo aplikasi lain">
+            <option value="simoniq">SiMONIQ (Pelindo)</option>
+            <option value="siperdi" selected>SiPerdi (Perjalanan Dinas)</option>
+            <option value="sso-lan">SSO LAN (Pusjar SKMP)</option>
+            <option value="sikap">SIKAP (Keuangan)</option>
+            <option value="jagoan-terbang">JagoanTerbang (REST API)</option>
+          </select>
+        </label>
+        <button type="button" id="demoResetBtn" class="demo-reset-btn">Reset Data Demo</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="spAppShell">
+    <aside id="spSaSidebar" class="sp-sa-sidebar" aria-label="Menu Super Admin SiPerdi" hidden></aside>
+    <div id="spRightCol" style="min-width:0;display:flex;flex-direction:column;min-height:calc(100vh - 48px)">
+      <header class="sp-header">
+        <div class="sp-header-inner">
+          <div class="sp-brand">
+            <img src="../assets/lan.png" alt="Logo LAN RI" width="232" height="107" class="sp-logo-lan">
+            <span class="sp-brand-divider" aria-hidden="true"></span>
+            <img src="../assets/logo-siperdi.png" alt="Logo SiPerdi" width="512" height="512" class="sp-logo-app">
+            <div>
+              <span class="sp-brand-title">SIPERDI</span>
+              <span class="sp-brand-sub">Puslatbang KMP Makassar</span>
+            </div>
+          </div>
+
+          <nav id="spDesktopNav" class="sp-nav" aria-label="Navigasi utama SiPerdi"></nav>
+
+          <div class="sp-header-right">
+            <label for="spRoleSelect" class="sr-only">Ganti peran pengguna SiPerdi</label>
+            <select id="spRoleSelect" class="sp-role-select" title="Simulasi peran pengguna">
+              <option value="pegawai">Pegawai (Satria Eka)</option>
+              <option value="keuangan">Keuangan (Sudarmi Narwis)</option>
+              <option value="pimpinan">Pimpinan (Dr. Andi Taufik)</option>
+              <option value="super-admin">Super Admin (Sidebar Gelap)</option>
+            </select>
+            <button
+              type="button"
+              id="spMobileToggle"
+              class="sp-mobile-toggle"
+              aria-expanded="false"
+              aria-controls="spMobileDrawer"
+            >
+              Menu
+            </button>
+          </div>
+        </div>
+
+        <nav id="spMobileDrawer" class="sp-mobile-drawer" aria-label="Navigasi mobile SiPerdi" hidden></nav>
+      </header>
+
+      <main id="appMain" class="sp-main" tabindex="-1" style="flex:1;width:100%"></main>
+
+      <footer class="sp-footer">
+        <div class="sp-footer-inner">
+          <p>SIPERDI · Sistem Informasi Perjalanan Dinas · LAN RI Puslatbang KMP Makassar</p>
+          <p>Demo portofolio interaktif Paskal Arvito Weni</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="spModalBackdrop" class="sp-modal-backdrop" hidden>
+    <div class="sp-modal" role="dialog" aria-modal="true" aria-labelledby="spModalTitle">
+      <div class="sp-modal-head">
+        <h2 id="spModalTitle" class="sp-modal-title">Detail</h2>
+        <button type="button" id="spModalClose" class="sp-modal-close" aria-label="Tutup dialog">×</button>
+      </div>
+      <div id="spModalBody" class="sp-modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
